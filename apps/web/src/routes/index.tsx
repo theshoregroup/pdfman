@@ -290,9 +290,24 @@ function HomeComponent() {
             )}
           </div>
         ) : (
-          // Full-screen dropzone when no files selected
-          <div className="flex flex-1 items-center justify-center p-8">
-            <div className="w-full max-w-4xl">
+          // Full-screen hero section when no files selected
+          <div className="flex flex-1 flex-col items-center justify-center p-8">
+            <div className="w-full max-w-4xl space-y-8">
+              {/* Hero Section */}
+              <div className="space-y-4 text-center">
+                <h2 className="font-bold text-5xl tracking-tight">PDFman</h2>
+                <h3 className="font-semibold text-2xl text-muted-foreground">
+                  Convert PDFs
+                </h3>
+                <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
+                  Transform your PDF files into high-quality images (PNG, JPEG,
+                  or WebP) directly in your browser. No uploads, no
+                  server, no ads, everything happens locally for your privacy and
+                  security.
+                </p>
+              </div>
+
+              {/* Dropzone */}
               <Dropzone
                 disabled={isProcessing}
                 onFilesSelected={handleFilesSelected}

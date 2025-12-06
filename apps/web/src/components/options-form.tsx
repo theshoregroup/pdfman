@@ -16,15 +16,15 @@ import {
 } from "@/components/ui/select";
 import type { PDFRenderOptions } from "@/lib/pdf";
 
-export interface ConversionOptions extends PDFRenderOptions {
+export type ConversionOptions = PDFRenderOptions & {
   preserveStructure: boolean;
-}
+};
 
-interface OptionsFormProps {
+type OptionsFormProps = {
   options: ConversionOptions;
   onOptionsChange: (options: ConversionOptions) => void;
   disabled?: boolean;
-}
+};
 
 export function OptionsForm({
   options,

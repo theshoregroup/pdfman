@@ -3,13 +3,10 @@ import { Download, X } from "lucide-react";
 import { useRef, useState } from "react";
 import { toast } from "sonner";
 import { ModeToggle } from "@/components/mode-toggle";
+import { type ConversionOptions, OptionsForm } from "@/components/options-form";
+import { ProgressBar } from "@/components/progress-bar";
 import { Button } from "@/components/ui/button";
 import { Dropzone } from "@/components/ui/dropzone";
-import {
-  type ConversionOptions,
-  OptionsForm,
-} from "@/components/ui/options-form";
-import { ProgressBar } from "@/components/ui/progress-bar";
 import type { FileWithPath } from "@/lib/files";
 import { filterPDFs, getBaseName, getDirectoryPath } from "@/lib/files";
 import { getFormatExtension, loadPDF, renderPDFPage } from "@/lib/pdf";
@@ -73,6 +70,7 @@ function HomeComponent() {
     setOptions(DEFAULT_OPTIONS);
   };
 
+  // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: acceptable complexity for a conversion function
   const handleConvert = async () => {
     if (files.length === 0) {
       toast.error("No files selected");
@@ -89,7 +87,9 @@ function HomeComponent() {
       const pageCounts = new Map<File, number>();
 
       for (const { file } of files) {
-        if (signal.aborted) return;
+        if (signal.aborted) {
+          return;
+        }
         try {
           const count = await import("@/lib/pdf").then((m) =>
             m.getPDFPageCount(file)
@@ -118,10 +118,14 @@ function HomeComponent() {
       let pagesProcessed = 0;
 
       for (const { file, relativePath } of files) {
-        if (signal.aborted) return;
+        if (signal.aborted) {
+          return;
+        }
 
         const pageCount = pageCounts.get(file) ?? 0;
-        if (pageCount === 0) continue;
+        if (pageCount === 0) {
+          continue;
+        }
 
         const baseName = getBaseName(relativePath);
         const dirPath = options.preserveStructure
@@ -159,7 +163,7 @@ function HomeComponent() {
 
             zipFiles.push({ path: outputPath, data });
 
-            pagesProcessed++;
+            pagesProcessed += 1;
             setProgress((prev) => ({
               ...prev,
               current: pagesProcessed,
@@ -176,7 +180,9 @@ function HomeComponent() {
         }
       }
 
-      if (signal.aborted) return;
+      if (signal.aborted) {
+        return;
+      }
 
       // Create and download zip
       if (zipFiles.length === 0) {
@@ -238,7 +244,7 @@ function HomeComponent() {
               onFilesSelected={handleFilesSelected}
             />
 
-            {hasFiles && (
+            {hasFiles ? (
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
                   <p className="text-muted-foreground text-sm">
@@ -261,7 +267,7 @@ function HomeComponent() {
                   options={options}
                 />
 
-                {isProcessing && (
+                {isProcessing ? (
                   <ProgressBar
                     current={progress.current}
                     currentFile={progress.currentFile}
@@ -269,7 +275,7 @@ function HomeComponent() {
                     total={progress.total}
                     totalPages={progress.totalPages}
                   />
-                )}
+                ) : null}
 
                 <div className="flex gap-2">
                   <Button
@@ -280,14 +286,14 @@ function HomeComponent() {
                     <Download className="size-4" />
                     {isProcessing ? "Converting..." : "Convert to Images"}
                   </Button>
-                  {isProcessing && (
+                  {isProcessing ? (
                     <Button onClick={handleCancel} variant="destructive">
                       Cancel
                     </Button>
-                  )}
+                  ) : null}
                 </div>
               </div>
-            )}
+            ) : null}
           </div>
         ) : (
           // Full-screen hero section when no files selected
@@ -301,9 +307,8 @@ function HomeComponent() {
                 </h3>
                 <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
                   Transform your PDF files into high-quality images (PNG, JPEG,
-                  or WebP) directly in your browser. No uploads, no
-                  server, no ads, everything happens locally for your privacy and
-                  security.
+                  or WebP) directly in your browser. No uploads, no server, no
+                  ads, everything happens locally for your privacy and security.
                 </p>
               </div>
 

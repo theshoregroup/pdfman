@@ -1,5 +1,6 @@
 "use client";
 
+// biome-ignore lint/performance/noNamespaceImport: We are using the namespace import for the Progress primitive
 import * as ProgressPrimitive from "@radix-ui/react-progress";
 import type * as React from "react";
 

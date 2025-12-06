@@ -19,6 +19,8 @@
       "!**/.alchemy",
       "!**/.svelte-kit",
       "!**/wrangler.jsonc",
+      "!**/.cursor",
+      "!**/pdf.worker.min.mjs",
       "!**/.source"
     ]
   },

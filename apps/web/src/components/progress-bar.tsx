@@ -1,13 +1,13 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 
-interface ProgressBarProps {
+type ProgressBarProps = {
   current: number;
   total: number;
   currentFile?: string;
   currentPage?: number;
   totalPages?: number;
-}
+};
 
 export function ProgressBar({
   current,
@@ -37,7 +37,7 @@ export function ProgressBar({
           </p>
         </div>
 
-        {currentFile && (
+        {currentFile ? (
           <div className="space-y-1 text-sm">
             <p className="font-medium">Current file:</p>
             <p className="truncate text-muted-foreground">{currentFile}</p>
@@ -47,7 +47,7 @@ export function ProgressBar({
               </p>
             )}
           </div>
-        )}
+        ) : null}
       </CardContent>
     </Card>
   );

@@ -5,10 +5,10 @@ import { Card, CardContent } from "@/components/ui/card";
 import type { FileWithPath } from "@/lib/files";
 import { cn } from "@/lib/utils";
 
-interface DropzoneProps {
+type DropzoneProps = {
   onFilesSelected: (files: FileWithPath[]) => void;
   disabled?: boolean;
-}
+};
 
 export function Dropzone({ onFilesSelected, disabled }: DropzoneProps) {
   const [isDragging, setIsDragging] = useState(false);
@@ -34,7 +34,9 @@ export function Dropzone({ onFilesSelected, disabled }: DropzoneProps) {
     e.stopPropagation();
     setIsDragging(false);
 
-    if (disabled) return;
+    if (disabled) {
+      return;
+    }
 
     const { items } = e.dataTransfer;
     if (items.length > 0) {
@@ -84,13 +86,15 @@ export function Dropzone({ onFilesSelected, disabled }: DropzoneProps) {
   return (
     <Card>
       <CardContent className="p-8">
+        {/** biome-ignore lint/a11y/noNoninteractiveElementInteractions: We are using the div as a container for the drag and drop functionality */}
+        {/** biome-ignore lint/a11y/noStaticElementInteractions: see above */}
         <div
           className={cn(
             "flex flex-col items-center justify-center gap-4 rounded-lg border-2 border-dashed p-8 transition-colors",
-            isDragging && !disabled
+            isDragging === true && disabled !== true
               ? "border-primary bg-primary/5"
               : "border-muted-foreground/25",
-            disabled && "cursor-not-allowed opacity-50"
+            disabled === true ? "cursor-not-allowed opacity-50" : ""
           )}
           onDragLeave={handleDragLeave}
           onDragOver={handleDragOver}
@@ -116,7 +120,7 @@ export function Dropzone({ onFilesSelected, disabled }: DropzoneProps) {
               <FileIcon className="size-4" />
               Select Files
             </Button>
-            {isWebkitDirectorySupported && (
+            {isWebkitDirectorySupported ? (
               <Button
                 disabled={disabled}
                 onClick={() => folderInputRef.current?.click()}
@@ -126,7 +130,7 @@ export function Dropzone({ onFilesSelected, disabled }: DropzoneProps) {
                 <Folder className="size-4" />
                 Select Folder
               </Button>
-            )}
+            ) : null}
           </div>
 
           <input
@@ -138,7 +142,7 @@ export function Dropzone({ onFilesSelected, disabled }: DropzoneProps) {
             ref={fileInputRef}
             type="file"
           />
-          {isWebkitDirectorySupported && (
+          {isWebkitDirectorySupported ? (
             <input
               accept=".pdf,application/pdf"
               className="hidden"
@@ -150,7 +154,7 @@ export function Dropzone({ onFilesSelected, disabled }: DropzoneProps) {
                 webkitdirectory: "",
               } as React.InputHTMLAttributes<HTMLInputElement>)}
             />
-          )}
+          ) : null}
         </div>
       </CardContent>
     </Card>

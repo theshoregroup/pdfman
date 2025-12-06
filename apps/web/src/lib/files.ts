@@ -1,18 +1,15 @@
-export interface FileWithPath {
+export type FileWithPath = {
   file: File;
   relativePath: string;
-}
+};
 
 /**
  * Process files from a FileList, preserving directory structure when possible
  */
-export async function processFileList(
-  files: FileList
-): Promise<FileWithPath[]> {
+export function processFileList(files: FileList): FileWithPath[] {
   const result: FileWithPath[] = [];
 
-  for (let i = 0; i < files.length; i++) {
-    const file = files[i];
+  for (const file of files) {
     // For webkitdirectory, the file.webkitRelativePath is available
     const relativePath =
       "webkitRelativePath" in file && file.webkitRelativePath
@@ -34,8 +31,7 @@ export async function processDataTransferItems(
   const entries: FileSystemEntry[] = [];
 
   // Collect all entries
-  for (let i = 0; i < items.length; i++) {
-    const item = items[i];
+  for (const item of items) {
     if (item.kind === "file") {
       const entry = item.webkitGetAsEntry();
       if (entry) {
@@ -103,12 +99,14 @@ export function filterPDFs(files: FileWithPath[]): FileWithPath[] {
   );
 }
 
+const FILE_EXTENSION_REGEX = /\.[^/.]+$/;
+
 /**
  * Get the base name of a file (without extension)
  */
 export function getBaseName(filePath: string): string {
   const fileName = filePath.split("/").pop() || filePath;
-  return fileName.replace(/\.[^/.]+$/, "");
+  return fileName.replace(FILE_EXTENSION_REGEX, "");
 }
 
 /**

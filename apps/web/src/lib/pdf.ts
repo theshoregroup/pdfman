@@ -14,11 +14,11 @@ if (typeof window !== "undefined") {
   GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
 }
 
-export interface PDFRenderOptions {
+export type PDFRenderOptions = {
   format: "png" | "jpeg" | "webp";
   quality?: number; // 0-1, only used for JPEG/WebP
   scale: number; // 0.5-3.0
-}
+};
 
 /**
  * Load a PDF document from a File

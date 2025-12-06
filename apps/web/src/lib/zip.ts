@@ -1,14 +1,14 @@
 import { zip } from "fflate";
 
-export interface ZipFile {
+export type ZipFile = {
   path: string;
   data: Uint8Array;
-}
+};
 
 /**
  * Create a zip file from an array of files
  */
-export async function createZip(files: ZipFile[]): Promise<Blob> {
+export function createZip(files: ZipFile[]): Promise<Blob> {
   return new Promise((resolve, reject) => {
     const fileMap: Record<string, Uint8Array> = {};
 
